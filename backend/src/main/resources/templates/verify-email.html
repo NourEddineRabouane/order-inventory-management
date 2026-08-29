@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Email de vérification</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+        .container {
+            background-color: #ffffff;
+            padding: 20px;
+            margin: auto;
+            width: 500px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        .code {
+            font-size: 24px;
+            font-weight: bold;
+            color: #e53935;
+            letter-spacing: 2px;
+            margin: 20px 0;
+        }
+        .footer {
+            font-size: 12px;
+            color: #888;
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>Bonjour</h2>
+
+    <p>
+        Nous avons reçu une demande nécessitant une vérification.
+    </p>
+
+    <p>
+        <strong>Email :</strong> <span th:text="${email}">Email</span>
+    </p>
+
+    <p>Voici votre code de vérification :</p>
+
+    <div class="code" th:text="${code}">123456</div>
+
+    <p>
+        Ce code est valable pendant quelques minutes. Merci de ne pas le partager.
+    </p>
+
+    <p>
+        Si vous n'êtes pas à l'origine de cette demande, vous pouvez ignorer cet email.
+    </p>
+
+    <div class="footer">
+        © 2026 SBGS - Tous droits réservés
+    </div>
+</div>
+</body>
+</html>
