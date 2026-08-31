@@ -2,8 +2,10 @@ import axios from "axios";
 import { queryClient } from "./queryClient";
 import { AUTH_USER_KEY } from "../features/auth/hooks/useAuthUser";
 
+const baseurl = import.meta.env.VITE_BACKEND_BASE_URL;
+
 export const api = axios.create({
-  baseURL: "http://localhost:8080/api",
+  baseURL: baseurl,
   withCredentials: true,
 });
 
